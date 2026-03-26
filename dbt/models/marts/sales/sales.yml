@@ -14,6 +14,25 @@ models:
         tests:
           - not_null
 
+  - name: revenue_by_region
+    description: "Total revenue, order count, and average order value aggregated by geographic region"
+    columns:
+      - name: region_name
+        description: "Geographic region name (primary key)"
+        tests:
+          - unique
+          - not_null
+      - name: total_revenue
+        description: "Sum of all order totals in the region"
+        tests:
+          - not_null
+      - name: num_orders
+        description: "Total number of distinct orders in the region"
+      - name: num_customers
+        description: "Total number of distinct customers in the region"
+      - name: avg_order_value
+        description: "Average order value across all orders in the region"
+
   - name: customer_outreach_metrics
     description: "Customer-level order value metrics used for sales outreach prioritisation"
     columns:

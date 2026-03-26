@@ -64,7 +64,7 @@ flowchart LR
 | `dbt_run` | dbt-spark | Materialise all models as Iceberg tables |
 | `dbt_test` | dbt-spark | Run 38 data quality tests — pipeline halts on failure |
 | `dbt_docs_gen` | dbt-spark | Generate dbt documentation artefacts |
-| `generate_dashboard` | PySpark + Plotly | Query top-10 customers, write `dashboard_plot.html` |
+| `generate_dashboard` | PySpark + Plotly | Query top-10 customers + revenue by region, write `dashboard_plot.html` |
 
 ---
 
@@ -97,7 +97,15 @@ erDiagram
 |---|---|---|
 | **Staging** | `stg_customer`, `stg_orders`, `stg_lineitem`, `stg_nation`, `stg_region` | Rename raw columns, apply light type casting |
 | **Core** | `dim_customer`, `fct_orders`, `fct_lineitem`, `wide_orders`, `wide_lineitem` | Dimensional model — fact/dim separation + denormalised wide tables |
-| **Sales Mart** | `order_lineitem_metrics`, `customer_outreach_metrics` | Business-facing aggregates for sales outreach |
+| **Sales Mart** | `order_lineitem_metrics`, `customer_outreach_metrics`, `revenue_by_region` | Business-facing aggregates for sales outreach and regional analysis |
+
+---
+
+## Pipeline Run
+
+All 4 tasks green in the Airflow UI:
+
+![Airflow DAG — all tasks successful](docs/dag_success.png)
 
 ---
 
@@ -145,7 +153,7 @@ Navigate to **http://localhost:8080**, log in (user: `admin`, password printed i
 
 ### Data Quality
 
-38 dbt tests covering:
+50 dbt tests covering:
 
 - `unique` + `not_null` on all primary keys
 - `relationships` referential integrity across all FK joins
@@ -209,4 +217,7 @@ After a successful DAG run, `dashboard_plot.html` is written to `/home/airflow/`
 docker cp customer-analytics-pipeline:/home/airflow/dashboard_plot.html ./dashboard_plot.html
 ```
 
-Open in a browser to see an interactive bar chart of the top 10 customers ranked by average order value — ready to hand to the sales team.
+Open in a browser to see two interactive charts:
+
+1. **Top 10 customers by average order value** — primary input for sales outreach targeting
+2. **Total revenue by region** — geographic breakdown showing order counts per region
