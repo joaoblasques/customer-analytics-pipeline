@@ -1,14 +1,7 @@
 from pyspark.sql import SparkSession
 import plotly.express as px
 
-spark = (
-    SparkSession.builder.appName("customer_analytics_dashboard")
-    .config("spark.sql.catalogImplementation", "hive")
-    .enableHiveSupport()
-    .getOrCreate()
-)
-
-spark.sql("use prod_db")
+spark = SparkSession.builder.appName("customer_analytics_dashboard").getOrCreate()
 customer_df = spark.sql(
     "select * from prod_db.customer_outreach_metrics order by avg_order_value desc limit 10"
 ).toPandas()

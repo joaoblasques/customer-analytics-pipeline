@@ -119,7 +119,7 @@ erDiagram
 ## Quickstart
 
 ```bash
-git clone https://github.com/your-username/customer-analytics-pipeline.git
+git clone https://github.com/joaoblasques/customer-analytics-pipeline.git
 cd customer-analytics-pipeline
 
 docker compose up -d --build
@@ -137,7 +137,7 @@ Navigate to **http://localhost:8080**, log in (user: `admin`, password printed i
 |---|---|---|
 | Airflow webserver | http://localhost:8080 | DAG management UI |
 | Spark UI | http://localhost:4040 | Job monitoring (active during tasks) |
-| dbt docs | http://localhost:8081 | Generated dbt documentation |
+| dbt docs | http://localhost:8081 | Generated dbt documentation (run `make dbt-docs-serve` after DAG completes) |
 
 ---
 

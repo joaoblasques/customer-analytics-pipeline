@@ -1,4 +1,4 @@
-.PHONY: build up down restart logs shell dbt-run dbt-test dbt-docs generate-data load-data
+.PHONY: build up down restart logs shell dbt-run dbt-test dbt-docs dbt-docs-serve generate-data load-data
 
 # Docker
 build:
@@ -39,6 +39,13 @@ dbt-test:
 dbt-docs:
 	docker exec customer-analytics-pipeline \
 		uv run dbt docs generate --profiles-dir /home/airflow/dbt/ --project-dir /home/airflow/dbt/
+
+dbt-docs-serve:
+	docker exec -d customer-analytics-pipeline \
+		uv run dbt docs serve \
+			--profiles-dir /home/airflow/dbt/ \
+			--project-dir /home/airflow/dbt/ \
+			--port 8081 --no-browser
 
 dashboard:
 	docker exec customer-analytics-pipeline \
