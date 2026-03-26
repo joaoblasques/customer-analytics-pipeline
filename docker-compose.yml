@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  airflow-spark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: customer-analytics-pipeline
+    container_name: customer-analytics-pipeline
+    ports:
+      - "8080:8080"   # Airflow webserver
+      - "4040:4040"   # Spark UI
+      - "8081:8081"   # dbt docs
+    volumes:
+      - ./dags:/home/airflow/dags
+      - ./dbt:/home/airflow/dbt
+      - ./scripts:/home/airflow/scripts

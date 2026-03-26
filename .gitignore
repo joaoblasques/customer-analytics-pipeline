@@ -1,0 +1,22 @@
+# dbt artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Generated data
+data/
+
+# Dashboard output
+*.html
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Docker
+.docker/
+
+# OS
+.DS_Store

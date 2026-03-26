@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: order_lineitem_metrics
+    description: "Aggregated line item counts per order"
+    columns:
+      - name: order_key
+        description: "Foreign key reference to the parent order"
+        tests:
+          - unique
+          - not_null
+      - name: num_lineitems
+        description: "Total number of line items in the order"
+        tests:
+          - not_null
+
+  - name: customer_outreach_metrics
+    description: "Customer-level order value metrics used for sales outreach prioritisation"
+    columns:
+      - name: customer_key
+        description: "Unique identifier for each customer (primary key)"
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Full name of the customer"
+        tests:
+          - not_null
+      - name: min_order_value
+        description: "Minimum order total across all customer orders"
+        tests:
+          - not_null
+      - name: max_order_value
+        description: "Maximum order total across all customer orders"
+        tests:
+          - not_null
+      - name: avg_order_value
+        description: "Average order total — primary metric for ranking outreach targets"
+        tests:
+          - not_null
+      - name: avg_num_items_per_order
+        description: "Average number of line items per order"
